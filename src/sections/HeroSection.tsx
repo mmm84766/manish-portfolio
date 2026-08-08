@@ -138,11 +138,6 @@ export function HeroSection() {
             {personalInfo.name}
           </motion.h1>
 
-          {/* Title under name */}
-          <motion.p variants={itemSlideUp} className="text-lg md:text-xl font-semibold text-muted -mt-2">
-            {personalInfo.title} <span className="text-gradient">@ Arrow Electronics</span>
-          </motion.p>
-
           {/* Typewriter role */}
           <motion.div variants={itemSlideUp} className="h-10 flex items-center">
             <TypewriterText
