@@ -6,8 +6,6 @@ import { SectionHeading } from '@/components/SectionHeading'
 import { personalInfo, stats } from '@/data/portfolio'
 import { staggerContainer, itemSlideUp } from '@/animations/variants'
 
-const PROFILE_IMG = '/profile.jpg'
-
 export function AboutSection() {
   return (
     <section
@@ -23,44 +21,14 @@ export function AboutSection() {
         />
 
         <div className="grid lg:grid-cols-2 gap-12 items-start">
-          {/* Left — avatar + bio */}
+          {/* Left — bio */}
           <ScrollReveal>
-            <div className="flex flex-col gap-6">
-              {/* Avatar — real photo */}
-              <GlassCard className="p-6 flex items-center gap-5">
-                <div className="relative w-20 h-20 rounded-2xl overflow-hidden shrink-0 ring-2 ring-primary/30">
-                  <img
-                    src={PROFILE_IMG}
-                    alt="Manish Kumar — Lead AI Engineer"
-                    className="w-full h-full object-cover object-top"
-                    loading="lazy"
-                    onError={(e) => {
-                      // Fallback to initials if image not found
-                      const target = e.currentTarget
-                      target.style.display = 'none'
-                      const parent = target.parentElement
-                      if (parent) {
-                        parent.style.background = 'linear-gradient(135deg, var(--color-primary), var(--color-secondary))'
-                        parent.innerHTML = '<span style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;color:white;font-size:1.5rem;font-weight:800;font-family:monospace">MK</span>'
-                      }
-                    }}
-                  />
-                </div>
-                <div>
-                  <h3 className="text-xl font-bold text-text-main">{personalInfo.name}</h3>
-                  <p className="text-muted text-sm">{personalInfo.title}</p>
-                  <p className="text-muted text-sm">{personalInfo.location}</p>
-                </div>
-              </GlassCard>
-
-              {/* Bio paragraphs */}
-              <div className="space-y-4">
-                {personalInfo.bio.map((para, i) => (
-                  <p key={i} className="text-muted leading-relaxed text-sm md:text-base">
-                    {para}
-                  </p>
-                ))}
-              </div>
+            <div className="space-y-4">
+              {personalInfo.bio.map((para, i) => (
+                <p key={i} className="text-muted leading-relaxed text-sm md:text-base">
+                  {para}
+                </p>
+              ))}
             </div>
           </ScrollReveal>
 
